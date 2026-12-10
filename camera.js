@@ -4,7 +4,7 @@ import { RepJudge } from "./judge.js";
 
 // ---------------- 강사 설정 ----------------
 // 익명 요약 수치를 받을 주소(Google Apps Script 웹 앱 URL). 비워 두면 제출 버튼이 꺼집니다.
-const SUBMIT_URL = "";
+const SUBMIT_URL = "https://script.google.com/macros/s/AKfycbyMjfxxXEFOHSAp_kvS-mz5wYjF3qxXCna3QTMrEz0gl9sYQi_9t1QwffovQi2GH8J9vA/exec";
 // ------------------------------------------
 
 const MP_VERSION = "0.10.21";
