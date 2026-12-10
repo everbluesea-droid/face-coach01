@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>구강안면운동 코치</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- 오류를 폰 화면에서 바로 볼 수 있게 하는 표시줄 (가장 먼저 준비) -->
+  <script>
+    window.__showError = function (msg) {
+      var bar = document.getElementById("errorBar");
+      if (!bar) { alert(msg); return; }
+      bar.textContent = "⚠ " + msg;
+      bar.hidden = false;
+    };
+    window.addEventListener("error", function (e) {
+      var where = e.filename ? " (" + e.filename.split("/").pop() + " " + e.lineno + "번째 줄)" : "";
+      window.__showError((e.message || "알 수 없는 오류") + where);
+    });
+    window.addEventListener("unhandledrejection", function (e) {
+      window.__showError(String(e.reason && e.reason.message || e.reason));
+    });
+  </script>
+</head>
+<body>
+  <!-- 1. 시작 화면 -->
+  <section id="start" class="screen active">
+    <h1 id="appTitle">구강안면운동 코치</h1>
+    <p class="safe">🔒 카메라는 기기 안에서만 사용됩니다. 영상은 저장하거나 보내지 않습니다.</p>
+    <button id="startBtn" class="big-btn">시작</button>
+    <p class="hint">카카오톡 같은 메신저 안이 아니라 <b>크롬·사파리</b>에서 열어 주세요.</p>
+  </section>
+
+  <!-- 2. 운동 화면 -->
+  <section id="exercise" class="screen">
+    <header class="ex-head">
+      <p id="exStep">운동 1 / 3</p>
+      <h2 id="exName">운동 이름</h2>
+      <p id="exGuide">안내 문구</p>
+    </header>
+
+    <div class="stage" id="stage">
+      <video id="video" playsinline muted></video>
+      <canvas id="overlay"></canvas>
+      <div id="panel" class="panel">불러오는 중…</div>
+      <div id="facePrompt" class="face-prompt" hidden>얼굴을 화면 가운데로</div>
+      <div id="bigMsg" class="big-msg" hidden></div>
+    </div>
+
+    <div class="meter">
+      <div class="meter-track"><div id="meterFill" class="meter-fill"></div><div id="targetLine" class="target-line"></div></div>
+      <p id="holdText" class="hold-text">목표에 닿으면 유지 시간을 셉니다</p>
+    </div>
+    <p id="countText" class="count-text">성공 0 / 5</p>
+
+    <details class="tuner">
+      <summary>목표치 조절 (값 찾기용, 저장되지 않음)</summary>
+      <label>목표 수치 <b id="targetVal">0.50</b>
+        <input id="targetSlider" type="range" min="0.05" max="1" step="0.01" value="0.5">
+      </label>
+      <label>유지 시간 <b id="holdVal">3</b>초
+        <input id="holdSlider" type="range" min="1" max="10" step="0.5" value="3">
+      </label>
+      <p class="tuner-note">지금까지 최고값 <b id="maxVal">0.00</b> · 최고값의 70% = <b id="max70">0.00</b></p>
+      <p class="tuner-note">exercises.js에 적을 값 → <code id="fileLine">target: 0.5, holdSec: 3</code></p>
+      <button id="skipBtn" class="small-btn">이 운동 건너뛰기</button>
+    </details>
+  </section>
+
+  <!-- 3. 결과 화면 -->
+  <section id="result" class="screen">
+    <h2 id="cheer">오늘도 해내셨어요</h2>
+    <ul id="resultList" class="result-list"></ul>
+
+    <div class="consent">
+      <label class="agree"><input id="agree" type="checkbox"> 익명 요약 수치 제출에 동의합니다</label>
+      <p class="consent-note">보내는 값: 참여 번호, 날짜, 운동별 목표치·최대값·성공 횟수·평균 유지 시간. 사진·영상·이름은 보내지 않습니다.</p>
+      <pre id="preview" class="preview" hidden></pre>
+      <button id="submitBtn" class="big-btn" disabled>제출</button>
+      <p id="submitMsg" class="submit-msg"></p>
+    </div>
+    <button id="againBtn" class="small-btn">처음부터 다시</button>
+  </section>
+
+  <div id="loading" class="loading" hidden><p>카메라와 인식 모델을 준비하는 중…</p></div>
+  <div id="errorBar" class="error-bar" hidden></div>
+
+  <script type="module" src="camera.js" onerror="__showError('camera.js 파일을 불러오지 못했어요. 파일 이름과 위치를 확인하세요.')"></script>
+</body>
+</html>
